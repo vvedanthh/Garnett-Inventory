@@ -3,6 +3,29 @@ import psycopg2
 import pandas as pd
 from sqlalchemy import create_engine
 from datetime import date, timedelta
+# --- 🔒 SECURITY LOGIN SCREEN ---
+if "logged_in" not in st.session_state:
+    st.session_state["logged_in"] = False
+
+if not st.session_state["logged_in"]:
+    st.set_page_config(page_title="Garnett Login", layout="centered")
+    st.title("🔒 Garnett Paper - Secure Access")
+    pwd = st.text_input("Enter Factory Password:", type="password")
+    
+    if st.button("Unlock System"):
+        # You can change "Factory2026" to whatever password you want your team to use
+        if pwd == "Garnett@2026": 
+            st.session_state["logged_in"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect password. Access denied.")
+    
+    # This command stops the rest of the app from running until they log in
+    st.stop() 
+
+# --- CLOUD DATABASE SETUP ---
+# (The rest of your existing code stays exactly the same from here down!)
+DB_URL = "postgresql://postgres.vuereioksqxqijvpwrqv:GarnettPaper%40000@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?sslmode=require"
 
 # --- CLOUD DATABASE SETUP ---
 DB_URL = "postgresql://postgres.vuereioksqxqijvpwrqv:GarnettPaper%40000@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?sslmode=require"
